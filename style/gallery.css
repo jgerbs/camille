@@ -1,0 +1,236 @@
+/* =========================================================
+   GALLERY (service categories + per-service carousel)
+   Depends on site.css variables.
+   ========================================================= */
+
+.page-sub {
+    margin-top: 6px;
+}
+
+/* Category strip */
+.gal-cats {
+    max-width: var(--max);
+    margin: 14px auto 0;
+}
+
+.gal-cats-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.gal-cat {
+    background: rgba(255, 255, 255, .66);
+    border: 1px solid rgba(31, 31, 27, .10);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, .08);
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    transition: transform .15s ease, border-color .15s ease;
+}
+
+.gal-cat:hover {
+    transform: translateY(-1px);
+    border-color: rgba(47, 93, 58, .24);
+}
+
+.gal-cat-thumb {
+    height: 88px;
+    background-size: cover;
+    background-position: center;
+    filter: saturate(.92) contrast(1.02);
+}
+
+.gal-cat-body {
+    padding: 12px 12px 10px;
+}
+
+.gal-cat-title {
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: .10em;
+    text-transform: uppercase;
+    font-size: 11.5px;
+    color: rgba(31, 31, 27, .90);
+}
+
+.gal-cat-mini {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: rgba(31, 31, 27, .70);
+    line-height: 1.35;
+}
+
+/* active state */
+.gal-cat[aria-selected="true"] {
+    outline: 2px solid rgba(47, 93, 58, .32);
+    outline-offset: 2px;
+}
+
+/* Sections */
+.gal-sections {
+    max-width: var(--max);
+    margin: 18px auto 0;
+    display: grid;
+    gap: 18px;
+}
+
+.gal-section {
+    display: none;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+}
+
+.gal-section.is-active {
+    display: block;
+}
+
+.gal-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.gal-section h2 {
+    margin: 0;
+    font-family: var(--fontSerif);
+    font-size: 22px;
+}
+
+.gal-section .muted {
+    font-size: 13px;
+}
+
+/* Carousel */
+.carousel {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(31, 31, 27, .10);
+    box-shadow: 0 14px 44px rgba(0, 0, 0, .08);
+    background: #fff;
+}
+
+.carousel-viewport {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    min-height: 320px;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.01);
+    transition: opacity .35s ease, transform .35s ease;
+    background-size: cover;
+    background-position: center;
+}
+
+.slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.carousel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(600px 320px at 18% 18%, rgba(154, 123, 79, .18), transparent 62%),
+        radial-gradient(700px 420px at 85% 85%, rgba(47, 93, 58, .14), transparent 60%);
+}
+
+/* Controls */
+.carousel-controls {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 3;
+}
+
+.carousel-arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.cbtn {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .20);
+    background: rgba(31, 31, 27, .55);
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: 11px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+}
+
+.cbtn:hover {
+    background: rgba(31, 31, 27, .68);
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+
+.dotbtn {
+    width: 9px;
+    height: 9px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .20);
+    cursor: pointer;
+}
+
+.dotbtn[aria-current="true"] {
+    background: rgba(255, 255, 255, .92);
+}
+
+/* small caption */
+.carousel-caption {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 3;
+    background: rgba(255, 255, 255, .80);
+    border: 1px solid rgba(31, 31, 27, .10);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    color: rgba(31, 31, 27, .78);
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+    .gal-cats-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .gal-cats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .carousel-viewport {
+        min-height: 240px;
+    }
+}

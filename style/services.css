@@ -1,0 +1,55 @@
+/* =========================================================
+   SERVICES PAGE (minimal, reuses About layout)
+   ========================================================= */
+
+.services-grid .lead {
+    margin-bottom: 14px;
+}
+
+.svc-list {
+    margin-top: 10px;
+    display: grid;
+    gap: 16px;
+}
+
+.svc {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.svc-title {
+    margin: 0 0 6px;
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(47, 93, 58, .88);
+    font-weight: 900;
+}
+
+.svc-text {
+    margin: 0 0 10px;
+    color: rgba(31, 31, 27, .84);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.svc-bullets {
+    margin: 0;
+    padding-left: 18px;
+    color: rgba(31, 31, 27, .78);
+}
+
+.svc-bullets li {
+    margin: 6px 0;
+}
+
+/* One big image, unique per page */
+.services-image {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(31, 31, 27, .06), rgba(31, 31, 27, .18)),
+        url("https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=1800&q=75");
+    background-size: cover;
+    background-position: center;
+}

@@ -1,0 +1,78 @@
+/* =========================================================
+   TESTIMONIALS (simple)
+   ========================================================= */
+
+.t-wrap {
+    max-width: var(--max);
+    margin: 16px auto 0;
+    display: grid;
+    gap: 16px;
+}
+
+/* keep it minimal: thin top divider per testimonial */
+.t {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.t-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.t-title {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 900;
+    color: rgba(47, 93, 58, .88);
+    line-height: 1.35;
+}
+
+/* gold stars next to title (smart + subtle) */
+.stars {
+    margin-left: 10px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c9a24a;
+    /* warm gold */
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.t-body {
+    margin: 10px 0 0;
+    color: rgba(31, 31, 27, .86);
+    line-height: 1.75;
+    font-size: 15px;
+    max-width: 78ch;
+}
+
+.t-foot {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 13px;
+}
+
+.t-name {
+    font-weight: 900;
+    color: rgba(31, 31, 27, .92);
+}
+
+/* small screens: keep stars from wrapping weirdly */
+@media (max-width: 520px) {
+    .t-title {
+        letter-spacing: .12em;
+    }
+
+    .stars {
+        display: inline-block;
+        margin-left: 8px;
+        letter-spacing: 1.5px;
+    }
+}
